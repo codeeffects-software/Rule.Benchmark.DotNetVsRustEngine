@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>CeVsZen</RootNamespace>
+    <AssemblyName>CeVsZen</AssemblyName>
+    <PlatformTarget>x64</PlatformTarget>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Public packages only, so anyone can repeat the test from nuget.org -->
+    <PackageReference Include="CodeEffects.Rule.Engine.Personal" Version="7.0.4.39" />
+    <PackageReference Include="GoRules.ZenEngine" Version="2.1.9" />
+    <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Rules\*.*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

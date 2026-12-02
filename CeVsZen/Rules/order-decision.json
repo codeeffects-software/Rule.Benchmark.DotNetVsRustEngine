@@ -1,0 +1,22 @@
+{
+  "nodes": [
+    { "id": "in", "type": "inputNode", "name": "Request", "position": { "x": 0, "y": 0 } },
+    {
+      "id": "expr", "type": "expressionNode", "name": "Priority bulk order", "position": { "x": 300, "y": 0 },
+      "content": {
+        "expressions": [
+          {
+            "id": "match",
+            "key": "match",
+            "value": "total > 500 and country in ['US', 'CA'] and some(lines, #.quantity >= 10 and #.price > 20) and contains(tags, 'priority')"
+          }
+        ]
+      }
+    },
+    { "id": "out", "type": "outputNode", "name": "Response", "position": { "x": 600, "y": 0 } }
+  ],
+  "edges": [
+    { "id": "e1", "type": "edge", "sourceId": "in", "targetId": "expr" },
+    { "id": "e2", "type": "edge", "sourceId": "expr", "targetId": "out" }
+  ]
+}

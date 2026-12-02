@@ -1,0 +1,17 @@
+[package]
+name = "zen-native"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+# The crates.io release behind GoRules.ZenEngine 2.1.9 on NuGet (the newest crate is 2.1.8)
+zen-engine = "=2.1.8"
+zen-expression = "=2.1.8"
+serde_json = "1"
+tokio = { version = "1", features = ["rt"] }
+
+# GoRules' best case: full link-time optimization
+[profile.release]
+lto = "fat"
+codegen-units = 1

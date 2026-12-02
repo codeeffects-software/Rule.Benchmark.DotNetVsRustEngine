@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Check if Total is greater than 500
+    and Country is in (US, CA)
+    and Exists Line where (Quantity is greater or equal to 10 and Price is greater than 20)
+    and Tags contains "priority"
+-->
+<codeeffects xmlns="https://codeeffects.com/schemas/rule/7" xmlns:ui="https://codeeffects.com/schemas/ui/7">
+  <rule id="6f1c2a40-8d1e-4b7a-9a3e-0b5c1d2e3f40" webrule="7.0.4.39" utc="2026-12-01T00:00:00.0000" type="CeVsZen.Order, CeVsZen" eval="true">
+    <name>Priority bulk order</name>
+    <definition>
+      <and>
+        <condition type="greater">
+          <property name="Total" />
+          <value type="numeric">500</value>
+        </condition>
+        <condition type="in">
+          <property name="Country" />
+          <value>US</value>
+          <value>CA</value>
+        </condition>
+        <rule id="0a7d3c11-2e4f-4c55-8b66-77d8e9f0a1b2" operator="exists">
+          <property name="Lines" />
+        </rule>
+        <condition type="contains">
+          <property name="Tags" />
+          <value>priority</value>
+        </condition>
+      </and>
+    </definition>
+  </rule>
+  <rule id="0a7d3c11-2e4f-4c55-8b66-77d8e9f0a1b2" webrule="7.0.4.39" utc="2026-12-01T00:00:00.0000" type="CeVsZen.OrderLine, CeVsZen" eval="true">
+    <definition>
+      <and>
+        <condition type="greaterOrEqual">
+          <property name="Quantity" />
+          <value type="numeric">10</value>
+        </condition>
+        <condition type="greater">
+          <property name="Price" />
+          <value type="numeric">20</value>
+        </condition>
+      </and>
+    </definition>
+  </rule>
+</codeeffects>

@@ -1,0 +1,10 @@
+zen-native (cargo run --release), Windows 11, Intel Core Ultra 7 155H, zen-engine 2.1.8, Rust release profile with lto = "fat", codegen-units = 1
+
+Verified 100000 orders: 27516 match (27.5%), 0 mismatches.
+
+Method (native Rust, one thread)                         Mean     StdDev          Min
+Decision, parse JSON each call                     12749.1 ns   231.7 ns   12345.9 ns
+Decision, pre-parsed input                          5119.9 ns   124.3 ns    4941.8 ns
+Compiled expression, parse JSON each call           8376.7 ns   303.3 ns    7849.3 ns
+Compiled expression, pre-parsed input                883.3 ns    60.3 ns     797.8 ns
+JSON parse only                                     7859.8 ns   326.9 ns    7416.6 ns
